@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Daily auto-updater for SysIntern Radar (prunes expired roles & fetches public feeds)."""
+"""Daily auto-updater for SysIntern Radar: syncs from Google Sheet CSV + Remotive & prunes expired roles."""
+import csv
 import datetime
+import io
 import json
 import os
 import re
 import urllib.request
 
 DATA_FILE = os.path.join(os.path.dirname(__file__), "..", "internships.json")
+SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1PkkGT7Q5WutVshT_idbA30m4yx8LI23gB62FqFhqeak/export?format=csv"
 
 INCLUDE_KEYWORDS = [
     "c++", "rust", "linux", "kernel", "embedded", "firmware", "rtos",
@@ -20,7 +23,7 @@ def is_expired(item, today):
     dl = item.get("deadline")
     if dl:
         try:
-            d = datetime.date.fromisoformat(dl)
+            d = datetime.date.fromisoformat(str(dl).strip())
             if d < today:
                 return True
         except ValueError:
@@ -28,7 +31,7 @@ def is_expired(item, today):
     posted = item.get("posted")
     if not dl and posted:
         try:
-            p = datetime.date.fromisoformat(posted)
+            p = datetime.date.fromisoformat(str(posted).strip())
             if (today - p).days > 45:
                 return True
         except ValueError:
@@ -43,6 +46,47 @@ def matches_profile(text):
     is_intern = "intern" in t or "fellowship" in t or "apprentice" in t
     has_skill = any(k in t for k in INCLUDE_KEYWORDS)
     return is_intern and has_skill
+
+
+def fetch_google_sheet_csv():
+    items = []
+    try:
+        req = urllib.request.Request(SHEET_CSV_URL, headers={"User-Agent": "SysInternRadar/1.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            content = resp.read().decode("utf-8")
+        reader = csv.DictReader(io.StringIO(content))
+        for row in reader:
+            url = (row.get("url") or "").strip()
+            title = (row.get("title") or "").strip()
+            if not url or not title:
+                continue
+            skills_raw = (row.get("skills") or "").strip()
+            skills = [s.strip() for s in skills_raw.split(",") if s.strip()] if skills_raw else ["Systems"]
+            try:
+                match_score = int(row.get("matchScore") or 90)
+            except ValueError:
+                match_score = 90
+            items.append({
+                "id": (row.get("id") or re.sub(r"[^a-z0-9]+", "-", title.lower())).strip("-"),
+                "company": (row.get("company") or "").strip(),
+                "title": title,
+                "domain": (row.get("domain") or "Systems & Linux").strip(),
+                "location": (row.get("location") or "Remote").strip(),
+                "locationBucket": (row.get("locationBucket") or "Remote").strip(),
+                "stipend": (row.get("stipend") or "Paid").strip(),
+                "duration": (row.get("duration") or "Internship").strip(),
+                "deadline": (row.get("deadline") or "").strip() or None,
+                "posted": (row.get("posted") or "").strip() or None,
+                "matchScore": match_score,
+                "skills": skills,
+                "summary": (row.get("summary") or "").strip(),
+                "eligibility": (row.get("eligibility") or "").strip(),
+                "url": url,
+            })
+        print(f"Fetched {len(items)} items from Google Sheet CSV")
+    except Exception as exc:
+        print(f"Google Sheet CSV fetch skipped (ensure Sheet is shared 'Anyone with link -> Viewer'): {exc}")
+    return items
 
 
 def fetch_remotive(today):
@@ -88,22 +132,25 @@ def main():
     with open(DATA_FILE, "r", encoding="utf-8") as f:
         payload = json.load(f)
 
-    existing = [item for item in payload.get("items", []) if not is_expired(item, today)]
-    seen_urls = {item["url"] for item in existing if item.get("url")}
+    sheet_items = fetch_google_sheet_csv()
+    base = sheet_items if sheet_items else payload.get("items", [])
 
-    fresh = fetch_remotive(today)
-    for item in fresh:
-        if item.get("url") and item["url"] not in seen_urls and not is_expired(item, today):
-            existing.append(item)
-            seen_urls.add(item["url"])
+    merged = []
+    seen_urls = set()
+    for item in base + fetch_remotive(today):
+        url = item.get("url")
+        if not url or url in seen_urls or is_expired(item, today):
+            continue
+        merged.append(item)
+        seen_urls.add(url)
 
     out = {
         "updatedAt": today.isoformat(),
-        "items": existing
+        "items": merged
     }
     with open(DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2, ensure_ascii=False)
-    print(f"Updated internships.json: {len(existing)} active items as of {today.isoformat()}")
+    print(f"Updated internships.json: {len(merged)} active items as of {today.isoformat()}")
 
 
 if __name__ == "__main__":

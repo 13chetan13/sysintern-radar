@@ -1,9 +1,10 @@
-# SysIntern Radar (PWA + Auto-Updater)
+# SysIntern Radar (PWA + Google Sheet Auto-Sync)
 
-An installable Progressive Web App (PWA) for systems, embedded, cybersecurity, and research internships with automatic daily expiration pruning and feed updates.
+An installable Progressive Web App (PWA) for systems, embedded, cybersecurity, and research internships that auto-syncs daily from your **SysIntern Radar Feed** Google Sheet and public feeds.
 
 ## Quick Setup (5 Minutes, Free)
-1. Create a new GitHub repository and push all files in this folder to `main`.
-2. Go to **Settings → Pages** and set Source to **Deploy from a branch** (`main` / `/ (root)`).
-3. Go to **Settings → Actions → General → Workflow permissions** and select **Read and write permissions** so the daily workflow can commit `internships.json`.
-4. Open `https://<your-username>.github.io/<repo-name>/` on your phone (Chrome on Android or Safari on iOS) and tap **Install App / Add to Home Screen**.
+1. Open your **SysIntern Radar Feed** Google Sheet and set **Share → General access → Anyone with the link (Viewer)**.
+2. Unzip this bundle and push all files (including `.github/`) to a new public GitHub repository on `main`.
+3. On GitHub, go to **Settings → Pages**, set **Source** to **Deploy from a branch** (`main`, `/ (root)`), and save.
+4. Go to **Settings → Actions → General → Workflow permissions**, select **Read and write permissions**, and save.
+5. Open `https://<your-username>.github.io/<repo-name>/` on your phone and tap **Install App / Add to Home Screen**.
