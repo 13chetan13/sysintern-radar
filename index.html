@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SysIntern Radar — Systems, Embedded &amp; Security Internships</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#090d16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #090d16;
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.92) 0%, rgba(15, 23, 42, 0.96) 100%);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+    }
+    .glass-card:hover {
+      border-color: rgba(34, 211, 238, 0.45);
+      box-shadow: 0 10px 30px -12px rgba(6, 182, 212, 0.18);
+    }
+    .scrollbar-thin::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#090d16]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-500/15 text-cyan-400 ring-1 ring-cyan-500/30">
+          <i data-lucide="radar" class="h-5 w-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base font-bold tracking-tight text-white sm:text-lg">SysIntern Radar</h1>
+            <span class="rounded-full bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-medium text-emerald-300 ring-1 ring-emerald-500/30">
+              LIVE • DEC 2, 2026
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Curated for Systems, Embedded, Security &amp; Core Research — expired roles filtered out</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-excluded-log" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-amber-500/50 hover:text-amber-200">
+          <i data-lucide="shield-check" class="h-3.5 w-3.5 text-amber-400"></i>
+          <span>Filtered Out (2)</span>
+        </button>
+        <button id="btn-add-custom" type="button" class="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500 px-3 py-1.5 text-xs font-semibold text-slate-950 transition hover:bg-cyan-400">
+          <i data-lucide="plus" class="h-3.5 w-3.5"></i>
+          <span>Add Lead</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-5 sm:px-6">
+    <!-- Profile Match Banner & KPIs -->
+    <section class="mb-5 grid grid-cols-1 gap-4 lg:grid-cols-12">
+      <div class="glass-card rounded-xl p-4 lg:col-span-7">
+        <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400">Active Profile Filter</span>
+          <span class="text-xs text-slate-400">B.Tech IT • Hyderabad / Remote</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="rounded-md bg-slate-800/90 px-2 py-1 font-mono text-xs text-slate-200 ring-1 ring-slate-700">C / C++ / Rust</span>
+          <span class="rounded-md bg-slate-800/90 px-2 py-1 font-mono text-xs text-slate-200 ring-1 ring-slate-700">OS &amp; Kernels</span>
+          <span class="rounded-md bg-slate-800/90 px-2 py-1 font-mono text-xs text-slate-200 ring-1 ring-slate-700">Embedded / Verilog</span>
+          <span class="rounded-md bg-slate-800/90 px-2 py-1 font-mono text-xs text-slate-200 ring-1 ring-slate-700">Networking &amp; Sec</span>
+          <span class="rounded-md bg-rose-500/10 px-2 py-1 font-mono text-xs text-rose-300 ring-1 ring-rose-500/25">✕ No Generic Frontend</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-5">
+        <div class="glass-card rounded-xl p-3">
+          <p class="text-[11px] font-medium text-slate-400">Active Roles</p>
+          <p id="stat-total" class="mt-1 font-mono text-xl font-bold text-white">0</p>
+        </div>
+        <div class="glass-card rounded-xl p-3">
+          <p class="text-[11px] font-medium text-slate-400">Closing ≤14d</p>
+          <p id="stat-urgent" class="mt-1 font-mono text-xl font-bold text-amber-400">0</p>
+        </div>
+        <div class="glass-card rounded-xl p-3">
+          <p class="text-[11px] font-medium text-slate-400">Saved</p>
+          <p id="stat-saved" class="mt-1 font-mono text-xl font-bold text-cyan-400">0</p>
+        </div>
+        <div class="glass-card rounded-xl p-3">
+          <p class="text-[11px] font-medium text-slate-400">Applied</p>
+          <p id="stat-applied" class="mt-1 font-mono text-xl font-bold text-emerald-400">0</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Controls -->
+    <section class="glass-card mb-6 rounded-xl p-4">
+      <div class="grid grid-cols-1 gap-3 md:grid-cols-12">
+        <div class="relative md:col-span-6">
+          <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+          <input id="search-input" type="text" placeholder="Search company, role, C++, Rust, Verilog, Hyderabad..." class="w-full rounded-lg border border-slate-700/80 bg-slate-950/70 py-2 pl-9 pr-8 text-sm text-slate-100 placeholder-slate-500 focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500" />
+          <button id="btn-clear-search" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200" aria-label="Clear search">
+            <i data-lucide="x" class="h-4 w-4"></i>
+          </button>
+        </div>
+
+        <div class="md:col-span-3">
+          <select id="location-select" class="w-full rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-2 text-sm text-slate-200 focus:border-cyan-500 focus:outline-none">
+            <option value="all">All Locations</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Remote">Remote (India)</option>
+            <option value="Bengaluru">Bengaluru / Pune</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-3">
+          <select id="sort-select" class="w-full rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-2 text-sm text-slate-200 focus:border-cyan-500 focus:outline-none">
+            <option value="urgency">Sort: Deadline / Urgency</option>
+            <option value="match">Sort: Profile Match %</option>
+            <option value="newest">Sort: Newest Posted</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-3">
+        <div id="domain-pills" class="flex flex-wrap gap-1.5">
+          <button type="button" data-domain="all" class="domain-pill rounded-lg bg-cyan-500/20 px-2.5 py-1 text-xs font-medium text-cyan-300 ring-1 ring-cyan-500/40">All Domains</button>
+          <button type="button" data-domain="Embedded & Silicon" class="domain-pill rounded-lg bg-slate-800/70 px-2.5 py-1 text-xs font-medium text-slate-300 hover:bg-slate-800">Embedded &amp; Silicon</button>
+          <button type="button" data-domain="Systems & Linux" class="domain-pill rounded-lg bg-slate-800/70 px-2.5 py-1 text-xs font-medium text-slate-300 hover:bg-slate-800">Systems &amp; Linux</button>
+          <button type="button" data-domain="Cybersecurity" class="domain-pill rounded-lg bg-slate-800/70 px-2.5 py-1 text-xs font-medium text-slate-300 hover:bg-slate-800">Cybersecurity</button>
+          <button type="button" data-domain="Core Research" class="domain-pill rounded-lg bg-slate-800/70 px-2.5 py-1 text-xs font-medium text-slate-300 hover:bg-slate-800">Core Research</button>
+        </div>
+
+        <div id="status-pills" class="flex flex-wrap gap-1.5">
+          <button type="button" data-status="all" class="status-pill rounded-lg bg-slate-700 px-2.5 py-1 text-xs font-medium text-white">All Active</button>
+          <button type="button" data-status="urgent" class="status-pill rounded-lg bg-slate-800/70 px-2.5 py-1 text-xs font-medium text-slate-300 hover:bg-slate-800">Closing Soon</button>
+          <button type="button" data-status="saved" class="status-pill rounded-lg bg-slate-800/70 px-2.5 py-1 text-xs font-medium text-slate-300 hover:bg-slate-800">Saved</button>
+          <button type="button" data-status="applied" class="status-pill rounded-lg bg-slate-800/70 px-2.5 py-1 text-xs font-medium text-slate-300 hover:bg-slate-800">Applied</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Count -->
+    <div class="mb-3 flex items-center justify-between text-xs text-slate-400">
+      <span id="results-label">Showing 0 internships</span>
+      <button id="btn-reset-filters" type="button" class="hidden text-cyan-400 hover:underline">Reset all filters</button>
+    </div>
+
+    <!-- Cards Grid -->
+    <section id="cards-grid" class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"></section>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden glass-card rounded-xl py-12 text-center">
+      <i data-lucide="inbox" class="mx-auto mb-3 h-10 w-10 text-slate-500"></i>
+      <h3 class="text-sm font-semibold text-slate-200">No internships match those filters</h3>
+      <p class="mt-1 text-xs text-slate-400">Try clearing your search or switching domain/location filters.</p>
+      <button id="btn-empty-reset" type="button" class="mt-4 rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-medium text-cyan-300 hover:bg-slate-700">Show all active openings</button>
+    </div>
+  </main>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="glass-card scrollbar-thin max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl p-5 sm:p-6">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="modal-company" class="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-400"></span>
+            <span id="modal-domain" class="rounded-full bg-slate-800 px-2 py-0.5 text-[11px] text-slate-300"></span>
+            <span id="modal-match" class="rounded-full bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] text-emerald-300"></span>
+          </div>
+          <h2 id="modal-title" class="mt-1.5 text-lg font-bold text-white sm:text-xl"></h2>
+        </div>
+        <button id="btn-close-detail" type="button" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white" aria-label="Close details">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+
+      <div class="mt-4 grid grid-cols-2 gap-3 text-xs sm:grid-cols-4">
+        <div class="rounded-lg bg-slate-900/90 p-2.5 ring-1 ring-slate-800">
+          <span class="block text-slate-400">Location</span>
+          <span id="modal-location" class="mt-0.5 block font-medium text-slate-100"></span>
+        </div>
+        <div class="rounded-lg bg-slate-900/90 p-2.5 ring-1 ring-slate-800">
+          <span class="block text-slate-400">Stipend / Pay</span>
+          <span id="modal-stipend" class="mt-0.5 block font-medium text-slate-100"></span>
+        </div>
+        <div class="rounded-lg bg-slate-900/90 p-2.5 ring-1 ring-slate-800">
+          <span class="block text-slate-400">Duration</span>
+          <span id="modal-duration" class="mt-0.5 block font-medium text-slate-100"></span>
+        </div>
+        <div class="rounded-lg bg-slate-900/90 p-2.5 ring-1 ring-slate-800">
+          <span class="block text-slate-400">Deadline / Status</span>
+          <span id="modal-deadline" class="mt-0.5 block font-medium text-amber-300"></span>
+        </div>
+      </div>
+
+      <div class="mt-4 space-y-4 text-sm text-slate-300">
+        <div>
+          <h3 class="mb-1 text-xs font-semibold uppercase tracking-wider text-slate-400">Role &amp; Technical Focus</h3>
+          <p id="modal-summary" class="leading-relaxed"></p>
+        </div>
+        <div>
+          <h3 class="mb-1 text-xs font-semibold uppercase tracking-wider text-slate-400">Eligibility &amp; Application Notes</h3>
+          <p id="modal-eligibility" class="leading-relaxed text-slate-300"></p>
+        </div>
+        <div>
+          <h3 class="mb-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400">Key Skills</h3>
+          <div id="modal-skills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div>
+          <label for="modal-notes" class="mb-1 block text-xs font-semibold uppercase tracking-wider text-slate-400">Your Personal Notes (auto-saved)</label>
+          <textarea id="modal-notes" rows="2" placeholder="e.g., Emailed C2S coordinator, tailored OSig-EKE resume..." class="w-full rounded-lg border border-slate-700 bg-slate-950/80 p-2.5 text-xs text-slate-200 placeholder-slate-500 focus:border-cyan-500 focus:outline-none"></textarea>
+        </div>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4">
+        <div class="flex items-center gap-2">
+          <button id="modal-btn-save" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-200 hover:bg-slate-800">
+            <i data-lucide="bookmark" class="h-3.5 w-3.5"></i>
+            <span>Save</span>
+          </button>
+          <button id="modal-btn-applied" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-200 hover:bg-slate-800">
+            <i data-lucide="check-circle-2" class="h-3.5 w-3.5"></i>
+            <span>Mark Applied</span>
+          </button>
+        </div>
+        <a id="modal-apply-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500 px-4 py-2 text-xs font-semibold text-slate-950 transition hover:bg-cyan-400">
+          <span>Apply on Official Page</span>
+          <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Custom Lead Modal -->
+  <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="glass-card w-full max-w-lg rounded-2xl p-5 sm:p-6">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h2 class="text-base font-bold text-white">Add Custom Internship Lead</h2>
+        <button id="btn-close-add" type="button" class="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <form id="add-form" class="mt-4 space-y-3 text-xs">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label class="mb-1 block text-slate-400">Company *</label>
+            <input id="add-company" required type="text" placeholder="e.g. Qualcomm" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100 focus:border-cyan-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="mb-1 block text-slate-400">Role Title *</label>
+            <input id="add-title" required type="text" placeholder="e.g. Firmware Intern" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100 focus:border-cyan-500 focus:outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label class="mb-1 block text-slate-400">Domain</label>
+            <select id="add-domain" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100 focus:border-cyan-500 focus:outline-none">
+              <option value="Embedded & Silicon">Embedded &amp; Silicon</option>
+              <option value="Systems & Linux">Systems &amp; Linux</option>
+              <option value="Cybersecurity">Cybersecurity</option>
+              <option value="Core Research">Core Research</option>
+            </select>
+          </div>
+          <div>
+            <label class="mb-1 block text-slate-400">Location</label>
+            <input id="add-location" type="text" value="Hyderabad" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100 focus:border-cyan-500 focus:outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label class="mb-1 block text-slate-400">Deadline (optional)</label>
+            <input id="add-deadline" type="date" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100 focus:border-cyan-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="mb-1 block text-slate-400">Skills (comma-separated)</label>
+            <input id="add-skills" type="text" placeholder="C, C++, Linux, RTOS" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100 focus:border-cyan-500 focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="mb-1 block text-slate-400">Application URL *</label>
+          <input id="add-url" required type="url" placeholder="https://..." class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100 focus:border-cyan-500 focus:outline-none" />
+        </div>
+        <p id="add-error" class="hidden text-rose-400"></p>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="btn-cancel-add" type="button" class="rounded-lg border border-slate-700 px-3 py-2 text-slate-300 hover:bg-slate-800">Cancel</button>
+          <button type="submit" class="rounded-lg bg-cyan-500 px-4 py-2 font-semibold text-slate-950 hover:bg-cyan-400">Add to Radar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Excluded / Expired Log Modal -->
+  <div id="excluded-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="glass-card w-full max-w-lg rounded-2xl p-5 sm:p-6">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shield-check" class="h-5 w-5 text-amber-400"></i>
+          <h2 class="text-base font-bold text-white">Freshness Filter Log (Dec 2, 2026)</h2>
+        </div>
+        <button id="btn-close-excluded" type="button" class="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <p class="mt-3 text-xs leading-relaxed text-slate-300">
+        To keep your feed clean, expired or closed postings found during verification were automatically excluded:
+      </p>
+      <ul class="mt-3 space-y-2 text-xs">
+        <li class="rounded-lg border border-rose-500/25 bg-rose-500/10 p-3">
+          <div class="flex items-center justify-between font-semibold text-rose-200">
+            <span>DRDO TBRL Paid Internship 2027</span>
+            <span class="font-mono text-[11px]">Closed Nov 25, 2026</span>
+          </div>
+          <p class="mt-1 text-slate-400">Excluded because the postal/online deadline passed 7 days ago.</p>
+        </li>
+        <li class="rounded-lg border border-rose-500/25 bg-rose-500/10 p-3">
+          <div class="flex items-center justify-between font-semibold text-rose-200">
+            <span>Cigna (Evernorth) Cybersecurity Intern — Hyderabad</span>
+            <span class="font-mono text-[11px]">Closed Nov 12, 2026</span>
+          </div>
+          <p class="mt-1 text-slate-400">Excluded because the Hyderabad Jan–Jun 2027 intake closed on Nov 12, 2026.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-medium text-slate-100 shadow-xl"></div>
+
+  <script>
+    const TODAY = new Date();
+    TODAY.setHours(0, 0, 0, 0);
+    let LIVE_ITEMS = null;
+
+    const VERIFIED_INTERNSHIPS = [
+      {
+        id: 'google-student-researcher-2027',
+        company: 'Google',
+        title: 'Student Researcher, 2027',
+        domain: 'Core Research',
+        location: 'Remote (India)',
+        locationBucket: 'Remote',
+        stipend: 'Competitive (Google)',
+        duration: 'Research Placement (2027)',
+        deadline: '2026-12-04',
+        posted: '2026-11-16',
+        matchScore: 95,
+        skills: ['C', 'C++', 'Python', 'Systems / AI Research'],
+        summary: 'Work with Google Research, DeepMind, and Google Cloud teams on large-scale computing and research problems.',
+        eligibility: 'Currently enrolled in a Bachelor’s, Master’s, or PhD in CS or related fields. Closes Dec 4, 2026 — rolling review, apply immediately.',
+        url: 'https://www.google.com/about/careers/applications/jobs/results/125423735539671750-student-researcher/'
+      },
+      {
+        id: 'meity-arm-c2s-2027',
+        company: 'MeitY & Arm',
+        title: 'C2S Internship Program 2027 (Software / Hardware)',
+        domain: 'Embedded & Silicon',
+        location: 'Bengaluru / C2S Institutions',
+        locationBucket: 'Bengaluru',
+        stipend: '₹50,000 / month',
+        duration: '2027 Cycle',
+        deadline: '2026-12-13',
+        posted: '2026-12-02',
+        matchScore: 97,
+        skills: ['C', 'C++', 'Python', 'OS', 'Computer Architecture', 'Verilog'],
+        summary: 'Work on Arm IP, SystemVerilog/SoC flows, or embedded/compiler software under MeitY’s Chips to Start-up (C2S) Programme.',
+        eligibility: 'B.E./B.Tech in CSE/ECE/EEE (Software track) with 70%+ in 10th/12th and >7.0 CGPA. Requires nomination via your college C2S Chief Investigator (max 5/university) by Dec 13, 2026.',
+        url: 'https://c2s.gov.in/internship.jsp'
+      },
+      {
+        id: 'icts-tifr-sn-bhatt-2027',
+        company: 'ICTS-TIFR',
+        title: 'S. N. Bhatt Memorial Excellence Fellowship 2027',
+        domain: 'Core Research',
+        location: 'Bengaluru',
+        locationBucket: 'Bengaluru',
+        stipend: 'Stipend + Accommodation',
+        duration: 'Mid-May to Mid-July 2027',
+        deadline: '2026-12-15',
+        posted: '2026-10-16',
+        matchScore: 89,
+        skills: ['Computer Science', 'Computational Math', 'Algorithms', 'Research'],
+        summary: 'Flagship summer research fellowship at ICTS-TIFR working directly with faculty and postdocs in Computer Science and Computational Mathematics.',
+        eligibility: 'B.E./B.Tech students finishing their 2nd, 3rd, or 4th year by May 2027. Requires 2 referees (referee deadline Dec 31, 2026). Online deadline: Dec 15, 2026, 5:00 PM IST.',
+        url: 'https://www.icts.res.in/opportunities/snbhatt2027'
+      },
+      {
+        id: 'jncasr-srfp-2027',
+        company: 'JNCASR',
+        title: 'Summer Research Fellowship Programme (SRFP) 2027',
+        domain: 'Core Research',
+        location: 'Bengaluru',
+        locationBucket: 'Bengaluru',
+        stipend: '₹12,500 / mo + 3A Rail',
+        duration: '2 months (Apr–Jul 2027)',
+        deadline: '2027-01-15',
+        posted: '2026-11-28',
+        matchScore: 85,
+        skills: ['Engineering Sciences', 'Simulation', 'Physical Sciences', 'Research'],
+        summary: 'Two months of mentored research training at JNCASR or partner premier institutes across Engineering and Physical Sciences.',
+        eligibility: '1st, 2nd, or 3rd year B.E./B.Tech students with ≥65% in 10th/12th and ≥60% in previous semesters. Application fee ₹500; closes Jan 15, 2027.',
+        url: 'https://www.jncasr.ac.in/academic/fandeprogrammes/srfp'
+      },
+      {
+        id: 'thales-embedded-2026',
+        company: 'Thales Group',
+        title: 'Embedded Software Intern',
+        domain: 'Embedded & Silicon',
+        location: 'Bengaluru',
+        locationBucket: 'Bengaluru',
+        stipend: 'Paid (Undisclosed)',
+        duration: '3 months',
+        deadline: null,
+        posted: '2026-11-13',
+        matchScore: 94,
+        skills: ['C', 'C++', 'Microcontrollers', 'UART/I2C/SPI', 'Logic Analyzers'],
+        summary: 'Write and optimize C/C++ firmware for microcontrollers and edge hardware; debug hardware-software interactions with oscilloscopes and logic analyzers.',
+        eligibility: 'Open to Engineering Undergraduates (full-time, in-office, 5 days/week). Updated Nov 13, 2026 on Unstop.',
+        url: 'https://unstop.com/internships/embedded-software-internship-thales-group-1807647'
+      },
+      {
+        id: 'micron-hyderabad-2026',
+        company: 'Micron Technology',
+        title: 'Intern — Semiconductor & Engineering Systems',
+        domain: 'Embedded & Silicon',
+        location: 'Hyderabad',
+        locationBucket: 'Hyderabad',
+        stipend: 'Paid (Industry)',
+        duration: '2026–2027 Intake',
+        deadline: null,
+        posted: '2026-11-25',
+        matchScore: 90,
+        skills: ['Semiconductor Design', 'Engineering Systems', 'C/C++', 'Linux'],
+        summary: 'Join Micron Hyderabad in memory/storage engineering, semiconductor design & development, or engineering systems.',
+        eligibility: 'Students & freshers in CS/IT/ECE/related engineering fields. Posted Nov 25, 2026 for Hyderabad.',
+        url: 'https://devsunite.com/jobs/micron-technology-intern-hyderabad-nov2026-7c9733'
+      },
+      {
+        id: 'qualcomm-interim-2027',
+        company: 'Qualcomm',
+        title: 'Interim Engineering Intern (HW & SW) 2027',
+        domain: 'Embedded & Silicon',
+        location: 'Hyderabad / Bengaluru',
+        locationBucket: 'Hyderabad',
+        stipend: 'Paid (Undisclosed)',
+        duration: '2027 Cycle',
+        deadline: null,
+        posted: '2026-11-02',
+        matchScore: 96,
+        skills: ['C', 'C++', 'Linux', 'OS', 'Embedded / VLSI'],
+        summary: 'Work on embedded software, kernel/drivers, or hardware engineering across Qualcomm’s Hyderabad and Bengaluru design centers.',
+        eligibility: 'Students pursuing B.E./B.Tech in CS/IT/ECE (2027/2028 batches). Rolling applications.',
+        url: 'https://freshershunt.in/qualcomm-internship-2027/'
+      },
+      {
+        id: 'bosch-iiot-hyderabad-2026',
+        company: 'Bosch',
+        title: 'Industry 4.0 & IIoT Intern',
+        domain: 'Embedded & Silicon',
+        location: 'Hyderabad (Hybrid)',
+        locationBucket: 'Hyderabad',
+        stipend: 'Paid (Rolling)',
+        duration: '3 months',
+        deadline: null,
+        posted: '2026-11-20',
+        matchScore: 84,
+        skills: ['IIoT', 'Machine Data Acquisition', 'Python', 'SQL'],
+        summary: 'Build Industrial IoT data acquisition pipelines and OEE monitoring systems in Bosch’s Hyderabad hybrid setup (2–3 days/week in office).',
+        eligibility: 'B.E./B.Tech students based in Hyderabad with ≥6.0 CGPA; rolling review with flexible exam-aware start dates.',
+        url: 'https://myinternships.in/internships/bosch-industry-4-0-and-iiot-intern-hyderabad-716044'
+      },
+      {
+        id: 'cloudsek-offensive-2026',
+        company: 'CloudSEK',
+        title: 'Customer Threat Advisor Intern (Offensive Security)',
+        domain: 'Cybersecurity',
+        location: 'Bengaluru',
+        locationBucket: 'Bengaluru',
+        stipend: 'Paid (Undisclosed)',
+        duration: 'Internship',
+        deadline: null,
+        posted: '2026-11-27',
+        matchScore: 92,
+        skills: ['Penetration Testing', 'Red Teaming', 'Python', 'Go', 'Nmap', 'Burp Suite'],
+        summary: 'Execute red team and penetration tests, validate vulnerabilities, and write custom offensive security automation scripts in Python or Go.',
+        eligibility: 'Students & freshers with hands-on pentesting, CTF, or security project experience. Verified live Nov 27, 2026.',
+        url: 'https://hirastra.com/jobs/cloudsek-customer-threat-advisor-intern-offensive'
+      },
+      {
+        id: 'kaptortech-baremetal-2026',
+        company: 'Kaptortech LLP',
+        title: 'Embedded Systems Intern (Bare-Metal STM32)',
+        domain: 'Embedded & Silicon',
+        location: 'Pune',
+        locationBucket: 'Bengaluru',
+        stipend: 'Paid (Undisclosed)',
+        duration: 'Internship',
+        deadline: null,
+        posted: '2026-10-15',
+        matchScore: 93,
+        skills: ['Bare-metal C++', 'STM32 Cortex-M7', 'DMA', 'UART/RS-422', 'Hardware Security'],
+        summary: 'Develop zero-latency bare-metal C++ firmware on STM32 Cortex-M7, DMA ring buffers, and hardware security proxy / aerospace telemetry modules.',
+        eligibility: 'Engineering students comfortable with bare-metal C++, serial protocols, and logic analyzers.',
+        url: 'https://unstop.com/internships/embedded-systems-internship-kaptortech-llp-1770667'
+      },
+      {
+        id: 'canonical-linux-2027',
+        company: 'Canonical',
+        title: 'Graduate Software Engineer — Open Source & Linux',
+        domain: 'Systems & Linux',
+        location: 'Remote (India)',
+        locationBucket: 'Remote',
+        stipend: 'Full-Time / Grad Track',
+        duration: '2026–2027 Graduating',
+        deadline: null,
+        posted: '2026-11-27',
+        matchScore: 91,
+        skills: ['Linux', 'C/C++', 'Rust', 'Go', 'Python', 'Kernels & Firmware'],
+        summary: 'Distributed remote teams building Ubuntu from firmware, kernels, and boot loaders up to cloud and Kubernetes.',
+        eligibility: 'Graduating in 2026 or 2027 (bookmark if 2028 batch) with strong academics and open-source Linux/systems passion. Verified live Nov 27, 2026.',
+        url: 'https://hirastra.com/jobs/canonical-graduate-software-engineer-open-source-and-linux'
+      }
+    ];
+
+    const STORAGE_KEY = 'sysintern_radar_v1';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { savedIds: [], appliedIds: [], notes: {}, customItems: [] };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          savedIds: Array.from(state.savedIds),
+          appliedIds: Array.from(state.appliedIds),
+          notes: state.notes,
+          customItems: state.customItems
+        }));
+      } catch (e) {}
+    }
+
+    const persisted = loadState();
+    const state = {
+      customItems: Array.isArray(persisted.customItems) ? persisted.customItems : [],
+      savedIds: new Set(persisted.savedIds || []),
+      appliedIds: new Set(persisted.appliedIds || []),
+      notes: persisted.notes || {},
+      filters: {
+        search: '',
+        domain: 'all',
+        location: 'all',
+        status: 'all',
+        sort: 'urgency'
+      },
+      selectedId: null
+    };
+
+    function isNotExpired(item) {
+      const d = daysUntil(item.deadline);
+      return d === null || d >= 0;
+    }
+
+    function allItems() {
+      const base = LIVE_ITEMS || VERIFIED_INTERNSHIPS;
+      return [...base.filter(isNotExpired), ...state.customItems.filter(isNotExpired)];
+    }
+
+    function daysUntil(dateStr) {
+      if (!dateStr) return null;
+      const target = new Date(dateStr + 'T23:59:59+05:30');
+      return Math.ceil((target - TODAY) / (1000 * 60 * 60 * 24));
+    }
+
+    function formatDeadlineBadge(item) {
+      if (!item.deadline) {
+        return { text: `Posted ${item.posted || 'Recently'} • Rolling`, cls: 'bg-slate-800 text-slate-300 ring-slate-700' };
+      }
+      const d = daysUntil(item.deadline);
+      if (d <= 3) {
+        return { text: `Closes in ${d}d (${item.deadline})`, cls: 'bg-rose-500/20 text-rose-300 ring-rose-500/40' };
+      }
+      if (d <= 14) {
+        return { text: `Closes in ${d}d (${item.deadline})`, cls: 'bg-amber-500/20 text-amber-300 ring-amber-500/40' };
+      }
+      return { text: `Due ${item.deadline} (${d}d)`, cls: 'bg-emerald-500/15 text-emerald-300 ring-emerald-500/30' };
+    }
+
+    function isUrgent(item) {
+      const d = daysUntil(item.deadline);
+      return d !== null && d >= 0 && d <= 14;
+    }
+
+    function getFilteredItems() {
+      const q = state.filters.search.trim().toLowerCase();
+      let items = allItems().filter((item) => {
+        if (state.filters.domain !== 'all' && item.domain !== state.filters.domain) return false;
+        if (state.filters.location !== 'all' && item.locationBucket !== state.filters.location) return false;
+        if (state.filters.status === 'urgent' && !isUrgent(item)) return false;
+        if (state.filters.status === 'saved' && !state.savedIds.has(item.id)) return false;
+        if (state.filters.status === 'applied' && !state.appliedIds.has(item.id)) return false;
+        if (q) {
+          const hay = [item.company, item.title, item.domain, item.location, item.summary, ...(item.skills || [])].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      items.sort((a, b) => {
+        if (state.filters.sort === 'match') {
+          return (b.matchScore || 0) - (a.matchScore || 0);
+        }
+        if (state.filters.sort === 'newest') {
+          return (b.posted || '').localeCompare(a.posted || '');
+        }
+        // urgency: dated deadlines soonest first, then rolling by newest
+        const da = daysUntil(a.deadline);
+        const db = daysUntil(b.deadline);
+        if (da !== null && db !== null) return da - db;
+        if (da !== null) return -1;
+        if (db !== null) return 1;
+        return (b.posted || '').localeCompare(a.posted || '');
+      });
+      return items;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function renderStats() {
+      const items = allItems();
+      document.getElementById('stat-total').textContent = items.length;
+      document.getElementById('stat-urgent').textContent = items.filter(isUrgent).length;
+      document.getElementById('stat-saved').textContent = state.savedIds.size;
+      document.getElementById('stat-applied').textContent = state.appliedIds.size;
+    }
+
+    function renderCards() {
+      const grid = document.getElementById('cards-grid');
+      const empty = document.getElementById('empty-state');
+      const items = getFilteredItems();
+
+      document.getElementById('results-label').textContent = `Showing ${items.length} active ${items.length === 1 ? 'internship' : 'internships'}`;
+      const hasActiveFilter = state.filters.search || state.filters.domain !== 'all' || state.filters.location !== 'all' || state.filters.status !== 'all';
+      document.getElementById('btn-reset-filters').classList.toggle('hidden', !hasActiveFilter);
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = items.map((item) => {
+        const badge = formatDeadlineBadge(item);
+        const saved = state.savedIds.has(item.id);
+        const applied = state.appliedIds.has(item.id);
+        const skillsHtml = (item.skills || []).slice(0, 4).map((s) =>
+          `<span class="rounded bg-slate-800/90 px-2 py-0.5 font-mono text-[11px] text-slate-300 ring-1 ring-slate-700/70">${escapeHtml(s)}</span>`
+        ).join('');
+
+        return `
+          <article class="glass-card flex flex-col justify-between rounded-xl p-4 transition">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="truncate font-mono text-xs font-semibold uppercase tracking-wide text-cyan-400">${escapeHtml(item.company)}</span>
+                    ${applied ? '<span class="rounded bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">APPLIED</span>' : ''}
+                  </div>
+                  <h3 class="mt-1 line-clamp-2 text-base font-semibold leading-snug text-white">${escapeHtml(item.title)}</h3>
+                </div>
+                <span class="shrink-0 rounded-md bg-cyan-500/15 px-2 py-0.5 font-mono text-xs font-semibold text-cyan-300 ring-1 ring-cyan-500/30">${item.matchScore || 88}%</span>
+              </div>
+
+              <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                <span class="inline-flex items-center gap-1"><i data-lucide="map-pin" class="h-3.5 w-3.5 text-slate-500"></i>${escapeHtml(item.location)}</span>
+                <span>•</span>
+                <span>${escapeHtml(item.stipend || 'Paid')}</span>
+              </div>
+
+              <div class="mt-2.5">
+                <span class="inline-flex items-center rounded-md px-2 py-0.5 font-mono text-[11px] ring-1 ${badge.cls}">${escapeHtml(badge.text)}</span>
+              </div>
+
+              <p class="mt-3 line-clamp-2 text-xs leading-relaxed text-slate-300">${escapeHtml(item.summary)}</p>
+
+              <div class="mt-3 flex flex-wrap gap-1.5">${skillsHtml}</div>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between gap-2 border-t border-slate-800/80 pt-3">
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-action="save" data-id="${escapeHtml(item.id)}" class="rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${saved ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-300' : 'border-slate-700/80 bg-slate-900 text-slate-300 hover:bg-slate-800'}" title="Save internship">
+                  ${saved ? 'Saved' : 'Save'}
+                </button>
+                <button type="button" data-action="applied" data-id="${escapeHtml(item.id)}" class="rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${applied ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300' : 'border-slate-700/80 bg-slate-900 text-slate-300 hover:bg-slate-800'}" title="Mark as applied">
+                  ${applied ? 'Applied ✓' : 'Applied'}
+                </button>
+                <button type="button" data-action="details" data-id="${escapeHtml(item.id)}" class="rounded-lg border border-slate-700/80 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white">
+                  Details
+                </button>
+              </div>
+              <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-cyan-500 px-3 py-1.5 text-xs font-semibold text-slate-950 transition hover:bg-cyan-400">
+                <span>Apply</span>
+                <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderAll() {
+      renderStats();
+      renderCards();
+    }
+
+    function openDetailModal(id) {
+      const item = allItems().find((x) => x.id === id);
+      if (!item) return;
+      state.selectedId = id;
+      document.getElementById('modal-company').textContent = item.company;
+      document.getElementById('modal-domain').textContent = item.domain;
+      document.getElementById('modal-match').textContent = `${item.matchScore || 88}% Profile Match`;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-location').textContent = item.location;
+      document.getElementById('modal-stipend').textContent = item.stipend || 'Undisclosed';
+      document.getElementById('modal-duration').textContent = item.duration || 'Internship';
+      document.getElementById('modal-deadline').textContent = item.deadline ? formatDeadlineBadge(item).text : `Posted ${item.posted || 'Recently'}`;
+      document.getElementById('modal-summary').textContent = item.summary;
+      document.getElementById('modal-eligibility').textContent = item.eligibility || 'Check official listing for full eligibility.';
+      document.getElementById('modal-skills').innerHTML = (item.skills || []).map((s) =>
+        `<span class="rounded-md bg-slate-800 px-2.5 py-1 font-mono text-xs text-cyan-200 ring-1 ring-slate-700">${escapeHtml(s)}</span>`
+      ).join('');
+      document.getElementById('modal-notes').value = state.notes[id] || '';
+      document.getElementById('modal-apply-link').href = item.url;
+      syncModalActionButtons();
+
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function syncModalActionButtons() {
+      if (!state.selectedId) return;
+      const saved = state.savedIds.has(state.selectedId);
+      const applied = state.appliedIds.has(state.selectedId);
+      const btnSave = document.getElementById('modal-btn-save');
+      const btnApplied = document.getElementById('modal-btn-applied');
+      btnSave.querySelector('span').textContent = saved ? 'Saved' : 'Save';
+      btnSave.classList.toggle('border-cyan-500/50', saved);
+      btnSave.classList.toggle('text-cyan-300', saved);
+      btnApplied.querySelector('span').textContent = applied ? 'Applied ✓' : 'Mark Applied';
+      btnApplied.classList.toggle('border-emerald-500/50', applied);
+      btnApplied.classList.toggle('text-emerald-300', applied);
+    }
+
+    function closeModal(modalId) {
+      const m = document.getElementById(modalId);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function toggleSaved(id) {
+      if (state.savedIds.has(id)) {
+        state.savedIds.delete(id);
+        showToast('Removed from Saved');
+      } else {
+        state.savedIds.add(id);
+        showToast('Saved to your tracker');
+      }
+      saveState();
+      renderAll();
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    fetch('./internships.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && Array.isArray(data.items) && data.items.length > 0) {
+          LIVE_ITEMS = data.items;
+          renderAll();
+        }
+      })
+      .catch(() => {});
+      syncModalActionButtons();
+    }
+
+    function toggleApplied(id) {
+      if (state.appliedIds.has(id)) {
+        state.appliedIds.delete(id);
+        showToast('Unmarked as Applied');
+      } else {
+        state.appliedIds.add(id);
+        showToast('Marked as Applied');
+      }
+      saveState();
+      renderAll();
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    fetch('./internships.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && Array.isArray(data.items) && data.items.length > 0) {
+          LIVE_ITEMS = data.items;
+          renderAll();
+        }
+      })
+      .catch(() => {});
+      syncModalActionButtons();
+    }
+
+    function resetAllFilters() {
+      state.filters = { search: '', domain: 'all', location: 'all', status: 'all', sort: 'urgency' };
+      document.getElementById('search-input').value = '';
+      document.getElementById('btn-clear-search').classList.add('hidden');
+      document.getElementById('location-select').value = 'all';
+      document.getElementById('sort-select').value = 'urgency';
+      updatePillStyles();
+      renderAll();
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    fetch('./internships.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && Array.isArray(data.items) && data.items.length > 0) {
+          LIVE_ITEMS = data.items;
+          renderAll();
+        }
+      })
+      .catch(() => {});
+    }
+
+    function updatePillStyles() {
+      document.querySelectorAll('.domain-pill').forEach((btn) => {
+        const active = btn.dataset.domain === state.filters.domain;
+        btn.className = active
+          ? 'domain-pill rounded-lg bg-cyan-500/20 px-2.5 py-1 text-xs font-medium text-cyan-300 ring-1 ring-cyan-500/40'
+          : 'domain-pill rounded-lg bg-slate-800/70 px-2.5 py-1 text-xs font-medium text-slate-300 hover:bg-slate-800';
+      });
+      document.querySelectorAll('.status-pill').forEach((btn) => {
+        const active = btn.dataset.status === state.filters.status;
+        btn.className = active
+          ? 'status-pill rounded-lg bg-slate-700 px-2.5 py-1 text-xs font-medium text-white'
+          : 'status-pill rounded-lg bg-slate-800/70 px-2.5 py-1 text-xs font-medium text-slate-300 hover:bg-slate-800';
+      });
+    }
+
+    // Event Listeners
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      state.filters.search = e.target.value;
+      document.getElementById('btn-clear-search').classList.toggle('hidden', !e.target.value);
+      renderCards();
+    });
+
+    document.getElementById('btn-clear-search').addEventListener('click', () => {
+      state.filters.search = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('btn-clear-search').classList.add('hidden');
+      renderCards();
+    });
+
+    document.getElementById('location-select').addEventListener('change', (e) => {
+      state.filters.location = e.target.value;
+      renderCards();
+    });
+
+    document.getElementById('sort-select').addEventListener('change', (e) => {
+      state.filters.sort = e.target.value;
+      renderCards();
+    });
+
+    document.getElementById('domain-pills').addEventListener('click', (e) => {
+      const btn = e.target.closest('.domain-pill');
+      if (!btn) return;
+      state.filters.domain = btn.dataset.domain;
+      updatePillStyles();
+      renderCards();
+    });
+
+    document.getElementById('status-pills').addEventListener('click', (e) => {
+      const btn = e.target.closest('.status-pill');
+      if (!btn) return;
+      state.filters.status = btn.dataset.status;
+      updatePillStyles();
+      renderCards();
+    });
+
+    document.getElementById('cards-grid').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const { action, id } = btn.dataset;
+      if (action === 'save') toggleSaved(id);
+      else if (action === 'applied') toggleApplied(id);
+      else if (action === 'details') openDetailModal(id);
+    });
+
+    document.getElementById('btn-reset-filters').addEventListener('click', resetAllFilters);
+    document.getElementById('btn-empty-reset').addEventListener('click', resetAllFilters);
+
+    document.getElementById('btn-close-detail').addEventListener('click', () => closeModal('detail-modal'));
+    document.getElementById('detail-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'detail-modal') closeModal('detail-modal');
+    });
+    document.getElementById('modal-btn-save').addEventListener('click', () => state.selectedId && toggleSaved(state.selectedId));
+    document.getElementById('modal-btn-applied').addEventListener('click', () => state.selectedId && toggleApplied(state.selectedId));
+    document.getElementById('modal-notes').addEventListener('input', (e) => {
+      if (!state.selectedId) return;
+      state.notes[state.selectedId] = e.target.value;
+      saveState();
+    });
+
+    document.getElementById('btn-excluded-log').addEventListener('click', () => {
+      const m = document.getElementById('excluded-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    });
+    document.getElementById('btn-close-excluded').addEventListener('click', () => closeModal('excluded-modal'));
+    document.getElementById('excluded-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'excluded-modal') closeModal('excluded-modal');
+    });
+
+    document.getElementById('btn-add-custom').addEventListener('click', () => {
+      const m = document.getElementById('add-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    });
+    document.getElementById('btn-close-add').addEventListener('click', () => closeModal('add-modal'));
+    document.getElementById('btn-cancel-add').addEventListener('click', () => closeModal('add-modal'));
+    document.getElementById('add-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'add-modal') closeModal('add-modal');
+    });
+
+    document.getElementById('add-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const company = document.getElementById('add-company').value.trim();
+      const title = document.getElementById('add-title').value.trim();
+      const domain = document.getElementById('add-domain').value;
+      const location = document.getElementById('add-location').value.trim() || 'Remote';
+      const deadline = document.getElementById('add-deadline').value || null;
+      const skillsRaw = document.getElementById('add-skills').value;
+      const url = document.getElementById('add-url').value.trim();
+      const errEl = document.getElementById('add-error');
+
+      if (!company || !title || !url.startsWith('http')) {
+        errEl.textContent = 'Please provide company, role title, and a valid https:// URL.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+
+      const locLower = location.toLowerCase();
+      const locationBucket = locLower.includes('hyderabad') ? 'Hyderabad' : locLower.includes('remote') ? 'Remote' : 'Bengaluru';
+
+      state.customItems.unshift({
+        id: 'custom-' + Date.now(),
+        company,
+        title,
+        domain,
+        location,
+        locationBucket,
+        stipend: 'Custom Lead',
+        duration: 'Custom',
+        deadline,
+        posted: '2026-12-02',
+        matchScore: 90,
+        skills: skillsRaw ? skillsRaw.split(',').map((s) => s.trim()).filter(Boolean) : ['Systems'],
+        summary: 'Custom internship lead added to your personal SysIntern Radar.',
+        eligibility: 'Added manually by user.',
+        url
+      });
+
+      saveState();
+      renderAll();
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    fetch('./internships.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && Array.isArray(data.items) && data.items.length > 0) {
+          LIVE_ITEMS = data.items;
+          renderAll();
+        }
+      })
+      .catch(() => {});
+      e.target.reset();
+      closeModal('add-modal');
+      showToast('Added custom lead to Radar');
+    });
+
+    renderAll();
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    fetch('./internships.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && Array.isArray(data.items) && data.items.length > 0) {
+          LIVE_ITEMS = data.items;
+          renderAll();
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

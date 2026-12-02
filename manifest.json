@@ -1,0 +1,18 @@
+{
+  "name": "SysIntern Radar",
+  "short_name": "SysIntern",
+  "description": "Live Systems, Embedded, Cybersecurity & Research Internship Finder",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#06b6d4",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
